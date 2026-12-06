@@ -19,6 +19,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="preload" href="assets/js/core.js" as="script">
+  <link rel="preload" href="assets/js/app.js" as="script">
+  <link rel="expect" href="#ready-mark" blocking="render">
 </head>
 <body>
   <header class="top">
@@ -77,5 +80,6 @@
   </footer>
   <script src="assets/js/core.js"></script>
   <script src="assets/js/app.js"></script>
+  <div id="ready-mark" hidden></div>
 </body>
 </html>
