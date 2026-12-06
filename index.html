@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bot Team Map · draw how a team of bots works together</title>
+  <meta name="description" content="An interactive diagram builder for a team of bots: add bots, connect who hands off to whom, add rules per link, auto-layout as an org chart or a flow, and export PNG, SVG or JSON.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Who hands what to whom</p>
+      <h1>Bot Team Map</h1>
+      <p class="lede">Add bots, connect them, write the rules for each handoff, and let the map lay itself out. Export it as a picture or JSON.</p>
+    </div>
+  </header>
+
+  <div class="wrap shell">
+    <aside class="left" aria-label="Team">
+      <label class="field"><span>Team name</span><input type="text" id="team-name"></label>
+
+      <h2>Bots</h2>
+      <div class="row"><input type="text" id="bot-name" placeholder="Name, e.g. Researcher" aria-label="Bot name"></div>
+      <div class="row"><input type="text" id="bot-role" placeholder="Role, e.g. Finds sources" aria-label="Bot role"><button type="button" class="btn primary small" id="add-bot">Add bot</button></div>
+      <ul class="list" id="bot-list"></ul>
+
+      <h2>Links</h2>
+      <p class="muted small">An arrow goes from the bot that hands off to the bot that receives. In an org chart the sender sits above.</p>
+      <div class="row"><select id="link-from" aria-label="From"></select><span aria-hidden="true">&rarr;</span><select id="link-to" aria-label="To"></select></div>
+      <div class="row"><input type="text" id="link-handoff" placeholder="What is handed off, e.g. Draft post" aria-label="Handoff"><button type="button" class="btn primary small" id="add-link">Connect</button></div>
+      <p class="toast small" id="link-msg" role="status"></p>
+      <ul class="list" id="link-list"></ul>
+    </aside>
+
+    <main class="center">
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Layout">
+          <button type="button" id="lay-org">Org chart</button><button type="button" id="lay-flow">Flow</button>
+        </div>
+        <div class="grow"></div>
+        <label class="mini">Export theme <select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+        <button type="button" class="btn small" id="ex-png">PNG</button>
+        <button type="button" class="btn small" id="ex-svg">SVG</button>
+        <button type="button" class="btn small" id="ex-json">JSON</button>
+        <label class="btn small filebtn">Import<input type="file" id="import-file" accept=".json,application/json" hidden></label>
+      </div>
+      <div class="canvas" id="canvas" aria-label="Team diagram"></div>
+      <div class="row wrap">
+        <button type="button" class="btn small" id="load-example">Load example team</button>
+        <button type="button" class="btn small danger" id="clear">Clear</button>
+        <span class="toast small" id="toast" role="status"></span>
+      </div>
+      <h2>Team notes</h2>
+      <ul class="notes" id="notes"></ul>
+    </main>
+
+    <aside class="right" id="inspector" aria-label="Rules panel"></aside>
+  </div>
+
+  <footer class="wrap foot">
+    <p>Everything runs in your browser. Your map is saved only on this device. <a href="https://github.com/Bigo47025/bot-team-map">Source code</a> · MIT license.</p>
+    <p>Unofficial fan project, not affiliated with xAI or Grok.</p>
+  </footer>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
