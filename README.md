@@ -1,21 +1,25 @@
 <div align="center">
 
-![Bot Team Map showing an example content team as an org chart](docs/org.png)
-
-[![Live](https://img.shields.io/badge/Live_app-GitHub_Pages-ffc16e?style=flat-square&labelColor=0b1020)](https://bigo47025.github.io/bot-team-map/)
-[![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square&labelColor=0b1020)](LICENSE)
-
-</div>
+<a href="https://bigo47025.github.io/bot-team-map/"><img src="docs/hero.png" alt="Bot Team Map screenshot" width="100%"></a>
 
 # Bot Team Map
 
-Draw how a team of AI bots works together. Add each bot with a role, connect who hands work to whom and what gets handed off, and the map lays itself out as an org chart or a left-to-right flow. Write rules for each handoff, then export a picture or a file.
+**Add bots, connect them, write the rules for each handoff, and let the map lay itself out.**
 
-**[Open the live app](https://bigo47025.github.io/bot-team-map/)**
+<a href="https://bigo47025.github.io/bot-team-map/"><img alt="Live demo" src="https://img.shields.io/badge/Live_demo-open-f59e0b?style=for-the-badge&logo=githubpages&logoColor=white"></a>
+<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
+<img alt="SVG" src="https://img.shields.io/badge/SVG-FFB13B?style=for-the-badge&logo=svg&logoColor=black">
+<a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-3fb950?style=for-the-badge"></a>
+
+### [Open the live app →](https://bigo47025.github.io/bot-team-map/)
+
+</div>
+
+Draw how a team of AI bots works together. Add each bot with a role, connect who hands work to whom and what gets handed off, and the map lays itself out as an org chart or a left-to-right flow. Write rules for each handoff, then export a picture or a file.
 
 > Unofficial fan project, not affiliated with xAI or Grok. It makes no network calls, and the example team is invented.
 
-## What you can do
+## Features
 
 - **Add bots** with a name and a role, and **connect** them: each link says what is handed off (for example "Draft post")
 - **Auto layout** as an **org chart** (top down) or a **flow** (left to right). Loops back to an earlier bot, such as a review step, are drawn as dashed lines
@@ -25,40 +29,68 @@ Draw how a team of AI bots works together. Add each bot with a role, connect who
 - **Example team** with five bots and five links, loaded with one click
 - Saved in your browser automatically
 
-## Examples
+## Screenshots
 
 | Org chart with the rules panel | Flow layout |
 | :---: | :---: |
-| <img src="docs/org.png" width="420" alt="Org chart with a link selected and its rules on the right"> | <img src="docs/flow.png" width="420" alt="Same team as a left-to-right flow"> |
+| <img src="docs/screenshots/org.png" width="420" alt="Org chart with a link selected and its rules on the right"> | <img src="docs/screenshots/flow.png" width="420" alt="Same team as a left-to-right flow"> |
 
-<p align="center"><img src="docs/mobile.png" width="260" alt="Phone layout"></p>
+<p align="center"><img src="docs/screenshots/mobile.png" width="260" alt="Phone layout"></p>
 
 ## Privacy
 
 Everything stays in this browser's local storage. Nothing is uploaded and there is no account. Exports are files you download yourself.
 
-## Run it yourself
+## Tech
+
+- JavaScript
+- SVG
+- No build step, no framework, no server: static files on GitHub Pages
+
+## Run locally
+
+```sh
+git clone https://github.com/Bigo47025/bot-team-map.git
+cd bot-team-map
+```
 
 No build step and no packages.
 
 ```bash
-git clone https://github.com/Bigo47025/bot-team-map
-cd bot-team-map
 python3 -m http.server 8000     # then open http://localhost:8000
 node tests/test_core.js         # unit checks for the layout and export code
 ```
 
-## Files
+## Project structure
 
-| File | What it is |
-| --- | --- |
-| `index.html`, `styles.css`, `app.js` | The page |
-| `core.js` | Layout (loop detection, layering, crossing reduction), SVG drawing, notes, JSON import and export (runs in the browser and in Node) |
-| `docs/` | Screenshots used in this README |
-| `tests/test_core.js` | Node checks for the layout and export code |
-| `tests/shots.js` | Headless Chrome script that exercises the page (including real PNG, SVG and JSON downloads) and captures the screenshots |
+```text
+bot-team-map/
+├── assets/
+│   ├── css/  # styles
+│   │   └── styles.css  # The page
+│   ├── img/  # icons and images
+│   │   └── icon.svg
+│   └── js/  # app code
+│       ├── app.js  # The page
+│       └── core.js  # Layout (loop detection, layering, crossing reduction), SVG…
+├── docs/  # Screenshots used in this README
+│   ├── screenshots/  # screenshots used in this README
+│   │   ├── flow.png
+│   │   ├── mobile.png
+│   │   └── org.png
+│   ├── hero.png  # README hero image
+│   └── social-preview.png  # 1280×640 link preview image
+├── tests/  # automated tests
+│   ├── shots.js  # Headless Chrome script that exercises the page (including real…
+│   └── test_core.js  # Node checks for the layout and export code
+├── index.html  # the page (GitHub Pages serves it from the repo root)
+├── LICENSE  # MIT
+└── README.md
+```
 
 ## License
+
+Released under the [MIT License](LICENSE).
 
 MIT. See [LICENSE](LICENSE).
 

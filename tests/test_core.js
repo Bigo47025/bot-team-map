@@ -1,5 +1,5 @@
 const assert = require("assert");
-const C = require("../core.js");
+const C = require("../assets/js/core.js");
 
 const ex = C.example();
 assert.strictEqual(ex.bots.length, 5);
